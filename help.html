@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PropDesk — Help Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:       #1c1a16;
+  --ink2:      #4a4640;
+  --ink3:      #8a857c;
+  --paper:     #f5f0e8;
+  --paper2:    #ede8dc;
+  --paper3:    #e4ddd0;
+  --rule:      rgba(28,26,22,.1);
+  --gold:      #b07d2a;
+  --gold-l:    #d4a84b;
+  --gold-dim:  rgba(176,125,42,.1);
+  --gold-rule: rgba(176,125,42,.3);
+  --red:       #9b2f2f;
+  --green:     #2a6b47;
+  --blue:      #2c4a7a;
+  --r:         10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── GRAIN OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: .6;
+}
+
+/* ─── LAYOUT ─── */
+.wrap { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 0 24px 80px; }
+
+/* ─── HERO ─── */
+.hero {
+  text-align: center;
+  padding: 72px 24px 56px;
+  position: relative;
+}
+.hero::after {
+  content: '';
+  display: block;
+  width: 120px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 40px auto 0;
+}
+.hero-tag {
+  display: inline-block;
+  font-family: 'Source Serif 4', serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold-rule);
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+  background: var(--gold-dim);
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 7vw, 72px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-sub {
+  font-size: 18px;
+  color: var(--ink2);
+  max-width: 520px;
+  margin: 0 auto;
+  font-weight: 300;
+  line-height: 1.65;
+}
+.version-pill {
+  display: inline-block;
+  background: var(--paper3);
+  border: 1px solid var(--rule);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--ink3);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-top: 20px;
+}
+
+/* ─── NAV SIDEBAR ─── */
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+@media(max-width:760px) {
+  .layout { grid-template-columns: 1fr; gap: 0; }
+  .sidebar { display: none; }
+}
+.sidebar {
+  position: sticky;
+  top: 32px;
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  padding: 20px 0;
+  overflow: hidden;
+}
+.sidebar-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ink3);
+  padding: 0 20px 10px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 8px;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  font-size: 13px;
+  color: var(--ink2);
+  text-decoration: none;
+  transition: all .18s;
+  border-left: 2px solid transparent;
+  line-height: 1.3;
+}
+.nav-link:hover { color: var(--gold); background: var(--gold-dim); border-left-color: var(--gold-rule); }
+.nav-link .ni { font-size: 15px; flex-shrink: 0; }
+.nav-link .nt { flex: 1; }
+.nav-link .ns { font-size: 10px; color: var(--ink3); display: block; }
+.nav-divider { height: 1px; background: var(--rule); margin: 8px 20px; }
+
+/* ─── MAIN CONTENT ─── */
+.main {}
+
+/* ─── SECTION ─── */
+.help-section {
+  margin-bottom: 64px;
+  scroll-margin-top: 32px;
+}
+.sec-hdr {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.sec-ico {
+  width: 48px; height: 48px;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-rule);
+  border-radius: var(--r);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+.sec-hdr-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.sec-hdr-text p {
+  font-size: 14px;
+  color: var(--ink3);
+  margin-top: 3px;
+  font-style: italic;
+}
+
+/* ─── PROSE ─── */
+.prose p {
+  color: var(--ink2);
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: var(--ink); font-weight: 600; }
+
+/* ─── FEATURE CARDS ─── */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.feat {
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  padding: 16px;
+  transition: border-color .18s, box-shadow .18s;
+}
+.feat:hover { border-color: var(--gold-rule); box-shadow: 0 4px 16px rgba(176,125,42,.08); }
+.feat-ico { font-size: 26px; margin-bottom: 8px; }
+.feat-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.feat-desc { font-size: 12px; color: var(--ink3); line-height: 1.55; }
+
+/* ─── STEP LIST ─── */
+.steps { counter-reset: step; margin: 16px 0 24px; }
+.step {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+  counter-increment: step;
+}
+.step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.step-num {
+  width: 32px; height: 32px;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-rule);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.step-num::before { content: counter(step); }
+.step-body {}
+.step-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.step-desc { font-size: 14px; color: var(--ink2); line-height: 1.6; }
+
+/* ─── TIP BOX ─── */
+.tip {
+  display: flex;
+  gap: 12px;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-rule);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  margin: 16px 0;
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.65;
+}
+.tip-ico { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.tip strong { color: var(--gold); }
+
+.warn {
+  background: rgba(155,47,47,.06);
+  border-color: rgba(155,47,47,.25);
+}
+.warn strong { color: var(--red); }
+
+.info {
+  background: rgba(44,74,122,.06);
+  border-color: rgba(44,74,122,.2);
+}
+.info strong { color: var(--blue); }
+
+/* ─── NAV DIAGRAM ─── */
+.nav-diagram {
+  display: flex;
+  background: var(--ink);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin: 16px 0;
+  box-shadow: 0 8px 32px rgba(0,0,0,.2);
+}
+.nav-tab {
+  flex: 1;
+  padding: 14px 6px 10px;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,.08);
+  transition: background .18s;
+}
+.nav-tab:last-child { border-right: none; }
+.nav-tab.active { background: rgba(176,125,42,.15); border-top: 2px solid var(--gold); }
+.nav-tab-ico { font-size: 20px; display: block; margin-bottom: 4px; }
+.nav-tab-lbl { font-size: 9px; font-weight: 600; letter-spacing: .5px; color: rgba(255,255,255,.45); display: block; }
+.nav-tab.active .nav-tab-lbl { color: var(--gold-l); }
+
+/* ─── FIELD TABLE ─── */
+.field-table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 14px; }
+.field-table thead tr { border-bottom: 2px solid var(--rule); }
+.field-table th { text-align: left; padding: 8px 12px; font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--ink3); }
+.field-table td { padding: 10px 12px; border-bottom: 1px solid var(--rule); color: var(--ink2); vertical-align: top; line-height: 1.55; }
+.field-table tr:last-child td { border-bottom: none; }
+.field-table td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.field-table td .req { display: inline-block; background: rgba(155,47,47,.1); color: var(--red); font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-left: 4px; letter-spacing: .3px; }
+.field-table td .opt { display: inline-block; background: var(--paper3); color: var(--ink3); font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-left: 4px; letter-spacing: .3px; }
+
+/* ─── BADGE ─── */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; letter-spacing: .3px;
+}
+.b-green { background: rgba(42,107,71,.1); color: var(--green); }
+.b-gold  { background: var(--gold-dim); color: var(--gold); }
+.b-blue  { background: rgba(44,74,122,.1); color: var(--blue); }
+.b-red   { background: rgba(155,47,47,.1); color: var(--red); }
+.b-grey  { background: var(--paper3); color: var(--ink3); }
+
+/* ─── PIPELINE DIAGRAM ─── */
+.pipe-flow {
+  display: flex;
+  gap: 0;
+  margin: 16px 0;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.pipe-stage {
+  flex: 1; min-width: 80px;
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  border-right: none;
+  padding: 10px 8px;
+  text-align: center;
+  position: relative;
+  transition: background .18s;
+}
+.pipe-stage:first-child { border-radius: var(--r) 0 0 var(--r); }
+.pipe-stage:last-child { border-right: 1px solid var(--rule); border-radius: 0 var(--r) var(--r) 0; }
+.pipe-stage::after {
+  content: '›';
+  position: absolute;
+  right: -10px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: var(--ink3);
+  z-index: 1;
+}
+.pipe-stage:last-child::after { display: none; }
+.ps-ico { font-size: 16px; display: block; margin-bottom: 4px; }
+.ps-lbl { font-size: 10px; font-weight: 600; color: var(--ink2); letter-spacing: .3px; line-height: 1.3; }
+.ps-new .ps-lbl { color: var(--blue); }
+.ps-signed .ps-lbl { color: var(--green); }
+.ps-lost { background: rgba(155,47,47,.05); }
+.ps-lost .ps-lbl { color: var(--red); }
+
+/* ─── SHORTCUT TABLE ─── */
+.sc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+.sc-item {
+  background: var(--paper2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sc-ico { font-size: 18px; flex-shrink: 0; }
+.sc-body {}
+.sc-action { font-size: 12px; font-weight: 600; color: var(--ink); }
+.sc-where { font-size: 11px; color: var(--ink3); }
+
+/* ─── ACCORDION FAQ ─── */
+.faq { margin: 12px 0; }
+details {
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  margin-bottom: 8px;
+  overflow: hidden;
+  background: var(--paper2);
+  transition: box-shadow .18s;
+}
+details[open] { box-shadow: 0 4px 16px rgba(0,0,0,.06); border-color: var(--gold-rule); }
+summary {
+  padding: 14px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  user-select: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: '+';
+  font-size: 18px;
+  color: var(--gold);
+  font-weight: 300;
+  flex-shrink: 0;
+  transition: transform .2s;
+}
+details[open] summary::after { content: '−'; }
+.faq-body {
+  padding: 0 18px 16px;
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.7;
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+}
+.faq-body p { margin-bottom: 8px; }
+.faq-body p:last-child { margin-bottom: 0; }
+
+/* ─── DIVIDER ─── */
+.ornament {
+  text-align: center;
+  color: var(--gold-rule);
+  font-size: 18px;
+  letter-spacing: 8px;
+  margin: 48px 0;
+  opacity: .7;
+}
+
+/* ─── APPS SCRIPT BOX ─── */
+.code-block {
+  background: var(--ink);
+  color: #b8d4a8;
+  border-radius: var(--r);
+  padding: 16px 20px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 14px 0;
+  overflow-x: auto;
+}
+.code-block .cm { color: #6a8f6a; }
+.code-block .ck { color: #c89e48; }
+.code-block .cs { color: #89b4e8; }
+.code-block .cn { color: #e8c97a; }
+
+/* ─── FOOTER ─── */
+footer {
+  text-align: center;
+  padding: 40px 24px;
+  border-top: 1px solid var(--rule);
+  margin-top: 48px;
+  color: var(--ink3);
+  font-size: 13px;
+}
+footer strong { color: var(--gold); font-family: 'Playfair Display', serif; }
+
+/* ─── ANIMATIONS ─── */
+.help-section {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeIn .5s ease forwards;
+}
+.help-section:nth-child(1) { animation-delay: .05s; }
+.help-section:nth-child(2) { animation-delay: .1s; }
+.help-section:nth-child(3) { animation-delay: .15s; }
+.help-section:nth-child(4) { animation-delay: .2s; }
+.help-section:nth-child(5) { animation-delay: .25s; }
+.help-section:nth-child(6) { animation-delay: .3s; }
+.help-section:nth-child(7) { animation-delay: .35s; }
+.help-section:nth-child(8) { animation-delay: .4s; }
+.help-section:nth-child(9) { animation-delay: .45s; }
+.help-section:nth-child(10){ animation-delay: .5s; }
+@keyframes fadeIn { to { opacity:1; transform:translateY(0); } }
+
+/* ─── HERO ANIM ─── */
+.hero { animation: fadeIn .6s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">User Guide</div>
+  <h1>Prop<em>Desk</em></h1>
+  <p class="hero-sub">Your complete mobile-first property management companion — from first client contact to signed lease and beyond.</p>
+  <div class="version-pill">Version 2.0 · HTML/JS · Free &amp; Open Source</div>
+</div>
+
+<div class="wrap">
+<div class="layout">
+
+<!-- SIDEBAR NAV -->
+<aside class="sidebar">
+  <div class="sidebar-title">Contents</div>
+  <a class="nav-link" href="#overview"><span class="ni">🗺</span><span class="nt">Overview<span class="ns">What PropDesk does</span></span></a>
+  <a class="nav-link" href="#getting-started"><span class="ni">🚀</span><span class="nt">Getting Started<span class="ns">First steps</span></span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="#dashboard"><span class="ni">⌂</span><span class="nt">Dashboard<span class="ns">Your daily command centre</span></span></a>
+  <a class="nav-link" href="#clients"><span class="ni">👥</span><span class="nt">Clients<span class="ns">People &amp; relationships</span></span></a>
+  <a class="nav-link" href="#properties"><span class="ni">🏘</span><span class="nt">Properties<span class="ns">Listings &amp; portfolio</span></span></a>
+  <a class="nav-link" href="#pipeline"><span class="ni">⟳</span><span class="nt">Pipeline<span class="ns">Deal tracking</span></span></a>
+  <a class="nav-link" href="#inspections"><span class="ni">📋</span><span class="nt">Inspections<span class="ns">Entry, exit &amp; routine</span></span></a>
+  <a class="nav-link" href="#leases"><span class="ni">📜</span><span class="nt">Leases<span class="ns">Agreements &amp; renewals</span></span></a>
+  <a class="nav-link" href="#advertising"><span class="ni">📢</span><span class="nt">Advertising<span class="ns">Generate ad copy</span></span></a>
+  <a class="nav-link" href="#pdf"><span class="ni">📄</span><span class="nt">PDF Reports<span class="ns">Print &amp; save documents</span></span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="#appsscript"><span class="ni">⚙</span><span class="nt">Apps Script<span class="ns">Google integration</span></span></a>
+  <a class="nav-link" href="#faq"><span class="ni">💬</span><span class="nt">FAQ<span class="ns">Common questions</span></span></a>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ══ OVERVIEW ══ -->
+<section class="help-section" id="overview">
+  <div class="sec-hdr">
+    <div class="sec-ico">🗺</div>
+    <div class="sec-hdr-text">
+      <h2>Overview</h2>
+      <p>What PropDesk is and how it's structured</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p><strong>PropDesk</strong> is a single HTML file — no server, no login, no subscription. Open it in any browser on your phone or desktop and everything works immediately. Your data is saved in your browser's local storage and stays on your device.</p>
+    <p>It covers the complete property agent workday: managing clients and leads, tracking deals through a sales pipeline, running property inspections with photos and checklists, generating lease agreements, and producing ad copy for listings.</p>
+  </div>
+  <div class="feature-grid">
+    <div class="feat"><div class="feat-ico">👥</div><div class="feat-title">Client CRM</div><div class="feat-desc">Full contact management with history, notes, birthdays and one-tap calling.</div></div>
+    <div class="feat"><div class="feat-ico">🏘</div><div class="feat-title">Properties</div><div class="feat-desc">Rental and sales listings with linked tenants, owners and inspection history.</div></div>
+    <div class="feat"><div class="feat-ico">⟳</div><div class="feat-title">Pipeline</div><div class="feat-desc">Kanban-style deal board across 6 stages — from new lead to signed deal.</div></div>
+    <div class="feat"><div class="feat-ico">📋</div><div class="feat-title">Inspections</div><div class="feat-desc">Room-by-room checklists, camera photos, progress tracking and PDF reports.</div></div>
+    <div class="feat"><div class="feat-ico">📜</div><div class="feat-title">Leases</div><div class="feat-desc">Draft, manage and print full SA-compliant lease agreements with escalation tracking.</div></div>
+    <div class="feat"><div class="feat-ico">📢</div><div class="feat-title">Advertising</div><div class="feat-desc">Auto-generate listing copy, social posts, WhatsApp blasts and headlines.</div></div>
+  </div>
+
+  <div class="tip info">
+    <div class="tip-ico">ℹ</div>
+    <div><strong>Data lives in your browser.</strong> PropDesk saves everything to <em>localStorage</em> — it works 100% offline. To back up your data or sync between devices, use the Google Apps Script integration described later in this guide.</div>
+  </div>
+</section>
+
+<!-- ══ GETTING STARTED ══ -->
+<section class="help-section" id="getting-started">
+  <div class="sec-hdr">
+    <div class="sec-ico">🚀</div>
+    <div class="sec-hdr-text">
+      <h2>Getting Started</h2>
+      <p>Up and running in under two minutes</p>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <div class="step-title">Open the file</div>
+        <div class="step-desc">Open <strong>propdesk.html</strong> in any modern browser — Chrome, Safari, Firefox or Edge. On mobile, save it to your home screen for a full-screen app experience: use <em>Share → Add to Home Screen</em> on iOS, or <em>Menu → Add to Home Screen</em> on Android.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <div class="step-title">Explore the sample data</div>
+        <div class="step-desc">PropDesk loads with realistic sample clients, properties, deals, inspections and leases so you can see every feature working immediately. Tap around freely — nothing here is permanent.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <div class="step-title">Add your first real client</div>
+        <div class="step-desc">Tap the <strong>＋</strong> button (bottom-right gold circle) on any screen to add a new record for that section. On the Clients tab, tap <strong>＋</strong> and fill in the form. First name, last name and phone are enough to get started.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <div class="step-title">Add your properties</div>
+        <div class="step-desc">Go to the <strong>Properties</strong> tab and tap <strong>＋</strong>. Enter the address, type (house, apartment, etc.), listing type (rent or sale), price and status. Link a tenant and owner once those clients exist.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <div class="step-title">Clear the sample data (when ready)</div>
+        <div class="step-desc">Open your browser's developer tools (<strong>F12</strong>), go to <em>Application → Local Storage</em>, and delete all keys that start with <code>pd_</code>. Refresh the page and you'll start with a clean slate. Alternatively, simply delete each sample record manually.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ico">💡</div>
+    <div><strong>Pro tip:</strong> The <strong>⋯ More</strong> tab on the nav bar gives you quick access to Inspections, Leases, Advertising and PDF Reports — features that don't fit in the main 5-tab nav.</div>
+  </div>
+</section>
+
+<div class="ornament">· · · ✦ · · ·</div>
+
+<!-- ══ DASHBOARD ══ -->
+<section class="help-section" id="dashboard">
+  <div class="sec-hdr">
+    <div class="sec-ico">⌂</div>
+    <div class="sec-hdr-text">
+      <h2>Dashboard</h2>
+      <p>Your daily command centre — everything at a glance</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>The Dashboard is the first thing you see each day. It's built to surface what matters <em>right now</em> without you having to hunt for it.</p>
+  </div>
+
+  <div class="nav-diagram">
+    <div class="nav-tab active"><span class="nav-tab-ico">⌂</span><span class="nav-tab-lbl">Home</span></div>
+    <div class="nav-tab"><span class="nav-tab-ico">👥</span><span class="nav-tab-lbl">Clients</span></div>
+    <div class="nav-tab"><span class="nav-tab-ico">🏘</span><span class="nav-tab-lbl">Props</span></div>
+    <div class="nav-tab"><span class="nav-tab-ico">⟳</span><span class="nav-tab-lbl">Pipeline</span></div>
+    <div class="nav-tab"><span class="nav-tab-ico">⋯</span><span class="nav-tab-lbl">More</span></div>
+  </div>
+
+  <div class="feature-grid" style="margin-top:18px">
+    <div class="feat"><div class="feat-ico">🎂</div><div class="feat-title">Birthday Alerts</div><div class="feat-desc">Red banner fires on the day — tap the phone icon to call immediately.</div></div>
+    <div class="feat"><div class="feat-ico">⚠</div><div class="feat-title">Lease Warnings</div><div class="feat-desc">Amber alerts for leases expiring within 30 days so renewals never slip.</div></div>
+    <div class="feat"><div class="feat-ico">📊</div><div class="feat-title">Progress Bar</div><div class="feat-desc">Shows how many of today's tasks are done. Tapping a task toggles it complete.</div></div>
+    <div class="feat"><div class="feat-ico">📅</div><div class="feat-title">Day Schedule</div><div class="feat-desc">All tasks for today, sorted by time. Tap to mark done.</div></div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ico">💡</div>
+    <div>The <strong>four stat tiles</strong> (Active Clients, Open Deals, Available Properties, Inspections Due) are live counts — they update the moment you change any record anywhere in the app.</div>
+  </div>
+</section>
+
+<!-- ══ CLIENTS ══ -->
+<section class="help-section" id="clients">
+  <div class="sec-hdr">
+    <div class="sec-ico">👥</div>
+    <div class="sec-hdr-text">
+      <h2>Clients</h2>
+      <p>Complete contact and relationship management</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Every person you work with lives here — tenants, buyers, landlords, sellers and fresh prospects. Each client has a full profile with contact details, linked properties, pipeline deals, active leases and a timestamped activity history.</p>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:17px;margin:20px 0 10px;color:var(--ink)">Client Fields</h3>
+  <table class="field-table">
+    <thead><tr><th>Field</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>First / Last Name <span class="req">required</span></td><td>Used for initials avatar and search</td></tr>
+      <tr><td>Phone <span class="req">required</span></td><td>Enables one-tap Call and WhatsApp buttons</td></tr>
+      <tr><td>Email <span class="opt">optional</span></td><td>Enables one-tap Email button</td></tr>
+      <tr><td>Type</td><td><span class="badge b-blue">Tenant</span> <span class="badge b-green">Buyer</span> <span class="badge b-gold">Landlord</span> <span class="badge b-grey">Seller</span> <span class="badge" style="background:rgba(240,160,48,.1);color:#b07030">Prospect</span></td></tr>
+      <tr><td>Birthday <span class="opt">optional</span></td><td>Triggers birthday alert on Dashboard on the day, and upcoming 7-day preview</td></tr>
+      <tr><td>Notes <span class="opt">optional</span></td><td>Budget range, preferences, requirements — shown prominently on the profile</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:17px;margin:20px 0 10px;color:var(--ink)">One-Tap Actions</h3>
+  <div class="sc-grid">
+    <div class="sc-item"><div class="sc-ico">📞</div><div class="sc-body"><div class="sc-action">Call</div><div class="sc-where">Opens phone dialler</div></div></div>
+    <div class="sc-item"><div class="sc-ico">💬</div><div class="sc-body"><div class="sc-action">WhatsApp</div><div class="sc-where">Opens wa.me link</div></div></div>
+    <div class="sc-item"><div class="sc-ico">✉️</div><div class="sc-body"><div class="sc-action">Email</div><div class="sc-where">Opens mail app</div></div></div>
+    <div class="sc-item"><div class="sc-ico">📅</div><div class="sc-body"><div class="sc-action">Schedule</div><div class="sc-where">Pre-fills task form</div></div></div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ico">💡</div>
+    <div><strong>Activity History</strong> is your running log. Use the text field at the bottom of the client profile to quickly note calls, viewings, decisions or any interaction. Every entry is date-stamped automatically.</div>
+  </div>
+</section>
+
+<!-- ══ PROPERTIES ══ -->
+<section class="help-section" id="properties">
+  <div class="sec-hdr">
+    <div class="sec-ico">🏘</div>
+    <div class="sec-hdr-text">
+      <h2>Properties</h2>
+      <p>Your full portfolio — rentals and sales</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>All properties — available, occupied, under offer — live here. Each property card shows address, type, status, bed/bath count and price at a glance. Tap any property to see its full profile including linked tenant, owner, active lease and inspection history.</p>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:17px;margin:20px 0 10px;color:var(--ink)">Property Fields</h3>
+  <table class="field-table">
+    <thead><tr><th>Field</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Address <span class="req">required</span></td><td>Full street address including suburb and city for search to work well</td></tr>
+      <tr><td>Type</td><td>House · Apartment · Townhouse · Commercial · Land</td></tr>
+      <tr><td>Listing Type</td><td><span class="badge b-blue">For Rent</span> or <span class="badge b-gold">For Sale</span> — affects price display and ad generation</td></tr>
+      <tr><td>Price</td><td>Monthly rent (R/mo) or asking price (R) — displayed in Cormorant gold on cards</td></tr>
+      <tr><td>Status</td><td><span class="badge b-green">Available</span> <span class="badge b-blue">Occupied</span> <span class="badge" style="background:rgba(240,160,48,.1);color:#b07030">Under Offer</span></td></tr>
+      <tr><td>Beds / Baths</td><td>Shown on cards and used in ad copy generation</td></tr>
+      <tr><td>Notes / Features</td><td>Pool, garage, pet friendly — fed directly into the ad generator</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip">
+    <div class="tip-ico">💡</div>
+    <div>From a property's detail screen, tap <strong>📢 Advertise</strong> to jump straight to the Ad Generator with that property pre-selected.</div>
+  </div>
+</section>
+
+<div class="ornament">· · · ✦ · · ·</div>
+
+<!-- ══ PIPELINE ══ -->
+<section class="help-section" id="pipeline">
+  <div class="sec-hdr">
+    <div class="sec-ico">⟳</div>
+    <div class="sec-hdr-text">
+      <h2>Pipeline</h2>
+      <p>Kanban deal tracking from first contact to signed</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>The Pipeline gives you a horizontal board of all active deals, grouped by stage. Scroll sideways to see all columns. Each card shows the client name, property, value and a heat indicator showing how long the deal has been sitting in that stage.</p>
+  </div>
+
+  <div class="pipe-flow">
+    <div class="pipe-stage ps-new"><span class="ps-ico">💬</span><span class="ps-lbl">New Lead</span></div>
+    <div class="pipe-stage"><span class="ps-ico">📞</span><span class="ps-lbl">Contacted</span></div>
+    <div class="pipe-stage"><span class="ps-ico">🏠</span><span class="ps-lbl">Viewing</span></div>
+    <div class="pipe-stage"><span class="ps-ico">📝</span><span class="ps-lbl">Offer</span></div>
+    <div class="pipe-stage ps-signed"><span class="ps-ico">✅</span><span class="ps-lbl">Signed</span></div>
+    <div class="pipe-stage ps-lost"><span class="ps-ico">✕</span><span class="ps-lbl">Lost</span></div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:17px;margin:20px 0 10px;color:var(--ink)">Heat Indicator</h3>
+  <div class="feature-grid">
+    <div class="feat"><div class="feat-ico" style="color:var(--green)">●</div><div class="feat-title">Green — Hot</div><div class="feat-desc">Deal moved within the last 3 days. Momentum is good.</div></div>
+    <div class="feat"><div class="feat-ico" style="color:#b07030">●</div><div class="feat-title">Amber — Warm</div><div class="feat-desc">3–10 days since last stage move. Follow up soon.</div></div>
+    <div class="feat"><div class="feat-ico" style="color:var(--ink3)">●</div><div class="feat-title">Grey — Cold</div><div class="feat-desc">10+ days stagnant. This deal needs attention or a decision.</div></div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:17px;margin:20px 0 10px;color:var(--ink)">Moving a Deal</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <div class="step-title">Tap the deal card</div>
+        <div class="step-desc">Opens the Deal Detail sheet with full history, notes and stage buttons.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <div class="step-title">Tap the target stage</div>
+        <div class="step-desc">The stage buttons across the middle let you jump to any stage instantly. The move is logged automatically with a timestamp.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <div class="step-title">Add a note (optional)</div>
+        <div class="step-desc">Use the text field at the bottom to log what happened — "Client confirmed viewing Thursday 2pm", "Awaiting bond approval" etc. All notes are time-stamped.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INSPECTIONS ══ -->
+<section class="help-section" id="inspections">
+  <div class="sec-hdr">
+    <div class="sec-ico">📋</div>
+    <div class="sec-hdr-text">
+      <h2>Inspections</h2>
+      <p>Entry, exit, routine and maintenance checks</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>PropDesk guides you through a structured room-by-room inspection with a three-state condition system. Photos taken on-device are embedded directly into the inspection record. Once complete, the inspection can be printed as a signed PDF report.</p>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:17px;margin:20px 0 10px;color:var(--ink)">Inspection Types</h3>
+  <div class="feature-grid">
+    <div class="feat"><div class="feat-ico">🟢</div><div class="feat-title">Entry (Move-in)</div><div class="feat-desc">Full condition record at the start of a tenancy. Protects both landlord and tenant.</div></div>
+    <div class="feat"><div class="feat-ico">🔴</div><div class="feat-title">Exit (Move-out)</div><div class="feat-desc">Compared against the entry report to identify any damage or fair wear and tear.</div></div>
+    <div class="feat"><div class="feat-ico">🔵</div><div class="feat-title">Routine Check</div><div class="feat-desc">Periodic mid-tenancy inspection — typically every 3–6 months.</div></div>
+    <div class="feat"><div class="feat-ico">🔧</div><div class="feat-title">Maintenance</div><div class="feat-desc">Document specific repair or maintenance issues with photos and notes.</div></div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:17px;margin:20px 0 10px;color:var(--ink)">Condition Codes</h3>
+  <table class="field-table">
+    <thead><tr><th>Button</th><th>Code</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>✓</td><td><span class="badge b-green">Good</span></td><td>Clean, undamaged, fully functional</td></tr>
+      <tr><td>~</td><td><span class="badge" style="background:rgba(240,160,48,.1);color:#b07030">Fair</span></td><td>Minor wear, still acceptable — note specifics in comments</td></tr>
+      <tr><td>✕</td><td><span class="badge b-red">Poor</span></td><td>Damaged, broken or requires repair — photograph immediately</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:17px;margin:20px 0 10px;color:var(--ink)">Rooms Covered</h3>
+  <div class="sc-grid">
+    <div class="sc-item"><div class="sc-ico">🛋</div><div class="sc-body"><div class="sc-action">Living Room</div><div class="sc-where">6 items</div></div></div>
+    <div class="sc-item"><div class="sc-ico">🍳</div><div class="sc-body"><div class="sc-action">Kitchen</div><div class="sc-where">6 items</div></div></div>
+    <div class="sc-item"><div class="sc-ico">🛏</div><div class="sc-body"><div class="sc-action">Main Bedroom</div><div class="sc-where">6 items</div></div></div>
+    <div class="sc-item"><div class="sc-ico">🚿</div><div class="sc-body"><div class="sc-action">Bathroom</div><div class="sc-where">6 items</div></div></div>
+    <div class="sc-item"><div class="sc-ico">🌿</div><div class="sc-body"><div class="sc-action">Exterior</div><div class="sc-where">6 items</div></div></div>
+    <div class="sc-item"><div class="sc-ico">🔑</div><div class="sc-body"><div class="sc-action">General</div><div class="sc-where">Keys, alarms, meters</div></div></div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ico">💡</div>
+    <div>Use <strong>💾 Save Draft</strong> frequently during a long inspection — especially before taking photos. Your progress is saved to localStorage automatically on each condition tap, but saving explicitly is good practice before switching apps to use the camera.</div>
+  </div>
+
+  <div class="tip warn">
+    <div class="tip-ico">⚠</div>
+    <div><strong>Photo size:</strong> Photos are stored as base64 in localStorage. Keep them to a reasonable resolution — very large photo sets (20+ full-resolution shots) can slow the app. The camera capture uses the device's native compression.</div>
+  </div>
+</section>
+
+<div class="ornament">· · · ✦ · · ·</div>
+
+<!-- ══ LEASES ══ -->
+<section class="help-section" id="leases">
+  <div class="sec-hdr">
+    <div class="sec-ico">📜</div>
+    <div class="sec-hdr-text">
+      <h2>Leases</h2>
+      <p>Manage agreements, track renewals and print contracts</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Each lease record links a tenant, property and landlord together with all the financial terms. The expiry progress bar turns amber at 60 days and red at 30 days remaining. Expiring leases also surface as alert banners on the Dashboard so nothing slips through.</p>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:17px;margin:20px 0 10px;color:var(--ink)">Lease Fields</h3>
+  <table class="field-table">
+    <thead><tr><th>Field</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Tenant <span class="opt">optional</span></td><td>Linked from Clients — enables one-tap contact from the lease</td></tr>
+      <tr><td>Property <span class="req">required</span></td><td>The leased property from your Properties list</td></tr>
+      <tr><td>Owner / Landlord <span class="opt">optional</span></td><td>Linked from Clients (type: Landlord)</td></tr>
+      <tr><td>Start / End Date</td><td>Drives the expiry countdown bar and renewal alerts</td></tr>
+      <tr><td>Monthly Rent (R)</td><td>Current rental amount — update on escalation</td></tr>
+      <tr><td>Deposit (R)</td><td>Shown on the printed lease agreement</td></tr>
+      <tr><td>Escalation %</td><td>Annual increase — default 8%. Shown in printed contract with projected year-2 amount</td></tr>
+      <tr><td>Payment Day</td><td>Day of month rent is due — 1st, 3rd, 5th etc.</td></tr>
+      <tr><td>Status</td><td><span class="badge b-green">Active</span> <span class="badge b-grey">Draft</span> <span class="badge b-red">Expired</span> <span class="badge b-red">Terminated</span></td></tr>
+      <tr><td>Special Terms</td><td>Pets, parking, utilities, sub-letting — printed verbatim in the contract under Clause 10</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip">
+    <div class="tip-ico">💡</div>
+    <div><strong>Draft leases</strong> are useful before a tenant is confirmed — create the lease with property and financial terms, set status to Draft, then link the tenant and change to Active once the application is approved.</div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:17px;margin:20px 0 10px;color:var(--ink)">Printed Lease Agreement</h3>
+  <div class="prose">
+    <p>Tapping <strong>🖨 Print PDF</strong> on any lease generates a full South African residential rental agreement referencing the Consumer Protection Act and Rental Housing Act, pre-filled with all the data from the lease record. It includes:</p>
+  </div>
+  <div class="feature-grid">
+    <div class="feat"><div class="feat-ico">👤</div><div class="feat-title">Party Details</div><div class="feat-desc">Landlord and tenant names, phone and email pre-filled.</div></div>
+    <div class="feat"><div class="feat-ico">💰</div><div class="feat-title">Financial Terms</div><div class="feat-desc">Rent in words, deposit, payment day, escalation clause with year-2 projected amount.</div></div>
+    <div class="feat"><div class="feat-ico">📋</div><div class="feat-title">Standard Clauses</div><div class="feat-desc">Utilities, maintenance responsibilities, sub-letting, inspection, breach and termination.</div></div>
+    <div class="feat"><div class="feat-ico">✍</div><div class="feat-title">Signature Blocks</div><div class="feat-desc">Dual signature lines with date fields for landlord and tenant.</div></div>
+  </div>
+</section>
+
+<!-- ══ ADVERTISING ══ -->
+<section class="help-section" id="advertising">
+  <div class="sec-hdr">
+    <div class="sec-ico">📢</div>
+    <div class="sec-hdr-text">
+      <h2>Advertising</h2>
+      <p>Generate listing copy in seconds</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>Select a property, choose your format and tone, add any extra highlights, and tap <strong>✦ Generate</strong>. The copy is built from the property's actual data — address, beds, baths, price and notes — so it's always accurate.</p>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:17px;margin:20px 0 10px;color:var(--ink)">Ad Formats</h3>
+  <table class="field-table">
+    <thead><tr><th>Format</th><th>Best Used For</th></tr></thead>
+    <tbody>
+      <tr><td>Full Listing</td><td>Property portals (Private Property, Property24), email campaigns</td></tr>
+      <tr><td>Social Media Post</td><td>Facebook, Instagram — uses emojis and hashtags</td></tr>
+      <tr><td>WhatsApp Blast</td><td>Concise, friendly — designed for broadcast lists</td></tr>
+      <tr><td>Headline Only</td><td>Subject lines, banner text, listing titles</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:17px;margin:20px 0 10px;color:var(--ink)">Tone Options</h3>
+  <div class="feature-grid">
+    <div class="feat"><div class="feat-ico">💼</div><div class="feat-title">Professional</div><div class="feat-desc">"We are pleased to present…" — formal, suitable for corporate clients and mandates.</div></div>
+    <div class="feat"><div class="feat-ico">😊</div><div class="feat-title">Warm & Friendly</div><div class="feat-desc">"We're excited to introduce…" — approachable, great for residential rentals.</div></div>
+    <div class="feat"><div class="feat-ico">✨</div><div class="feat-title">Luxury</div><div class="feat-desc">"Discover the pinnacle…" — aspirational language for premium properties.</div></div>
+    <div class="feat"><div class="feat-ico">🔥</div><div class="feat-title">Urgent</div><div class="feat-desc">"Don't miss this…" — high energy, for properties you need to move quickly.</div></div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ico">💡</div>
+    <div>The <strong>Highlight Features</strong> field accepts a comma-separated list of extras not already in the property notes — <em>"fibre ready, pet friendly, newly tiled"</em>. These are woven naturally into the generated copy and listed as bullet points in full listings.</div>
+  </div>
+</section>
+
+<div class="ornament">· · · ✦ · · ·</div>
+
+<!-- ══ PDF REPORTS ══ -->
+<section class="help-section" id="pdf">
+  <div class="sec-hdr">
+    <div class="sec-ico">📄</div>
+    <div class="sec-hdr-text">
+      <h2>PDF Reports</h2>
+      <p>Print-ready documents from the browser</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>PropDesk generates print-ready documents in-browser — no PDF library, no server needed. Documents open in a white overlay with a toolbar. Use <strong>🖨 Print / Save PDF</strong> to open your browser's print dialog, then select <em>"Save as PDF"</em> as the destination.</p>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:17px;margin:20px 0 10px;color:var(--ink)">Accessing PDF Reports</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <div class="step-title">Via the ⋯ More menu</div>
+        <div class="step-desc">Tap <strong>⋯ More → 📄 PDF Reports</strong>. A sheet lists all completed inspections and all leases — tap any to open the print view.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <div class="step-title">Via Inspections tab</div>
+        <div class="step-desc">Any completed inspection (status: Done) shows a small <strong>📄 PDF</strong> button on its card. Tap it to go directly to the report.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <div class="step-title">Via Lease detail</div>
+        <div class="step-desc">Open any lease and tap <strong>🖨 Print PDF</strong> to generate the full rental agreement document.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <div class="tip-ico">💡</div>
+    <div><strong>Saving on mobile:</strong> On iOS Safari, tap the Share icon in the print dialog and choose <em>Save to Files</em>. On Android Chrome, select <em>Save as PDF</em> from the printer dropdown. The document will be saved to your Downloads folder.</div>
+  </div>
+</section>
+
+<!-- ══ APPS SCRIPT ══ -->
+<section class="help-section" id="appsscript">
+  <div class="sec-hdr">
+    <div class="sec-ico">⚙</div>
+    <div class="sec-hdr-text">
+      <h2>Google Apps Script Integration</h2>
+      <p>Sync data to Sheets, Drive and Calendar — free &amp; automatic</p>
+    </div>
+  </div>
+  <div class="prose">
+    <p>PropDesk is designed to work standalone, but its real superpower is pairing with <strong>Google Apps Script</strong> — Google's free automation platform. The code already contains hook comments showing exactly where to plug in. This gives you cloud backup, multi-device sync and automated reminders without any paid service.</p>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:17px;margin:20px 0 10px;color:var(--ink)">What the Hooks Do</h3>
+  <table class="field-table">
+    <thead><tr><th>Hook</th><th>What it enables</th></tr></thead>
+    <tbody>
+      <tr><td><code>syncClientToSheets()</code></td><td>Every client save/edit mirrors to a Google Sheet — your free cloud CRM database</td></tr>
+      <tr><td><code>syncPropertyToSheets()</code></td><td>Property portfolio backed up to Sheets with timestamps</td></tr>
+      <tr><td><code>syncLeaseToSheets()</code></td><td>Lease records with expiry dates — enables email alerts via App Script triggers</td></tr>
+      <tr><td><code>createCalendarEvent()</code></td><td>Tasks and meetings push directly to your Google Calendar</td></tr>
+      <tr><td><code>uploadPhotoToDrive()</code></td><td>Inspection photos upload to a structured Google Drive folder per property</td></tr>
+      <tr><td><code>generateInspectionPDF()</code></td><td>Server-side PDF creation via Google Docs API — higher quality than browser print</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:17px;margin:20px 0 10px;color:var(--ink)">Quick Setup Guide</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <div class="step-title">Create an Apps Script project</div>
+        <div class="step-desc">Go to <strong>script.google.com</strong>, click <em>New Project</em>. This is your backend. Rename it "PropDesk Backend".</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <div class="step-title">Deploy as a Web App</div>
+        <div class="step-desc">In your Script project: <em>Deploy → New Deployment → Web App</em>. Set "Execute as: Me" and "Who has access: Anyone". Copy the Web App URL — you'll use this as your API endpoint.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <div class="step-title">Add the endpoint to PropDesk</div>
+        <div class="step-desc">In <strong>propdesk.html</strong>, find the hook comments (search for <code>🔗 APPS SCRIPT HOOK</code>) and replace each stub with a <code>fetch()</code> call to your Web App URL, passing the data as JSON.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num"></div>
+      <div class="step-body">
+        <div class="step-title">Handle the incoming data in Apps Script</div>
+        <div class="step-desc">Your <code>doPost(e)</code> function receives the JSON payload and can write to Sheets, create Drive files or add Calendar events. The Apps Script backend can be built progressively — start with one hook and expand.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;font-size:17px;margin:20px 0 10px;color:var(--ink)">Example: Sync a Client to Google Sheets</h3>
+  <div class="code-block"><span class="cm">// In propdesk.html — replace the hook comment:</span>
+<span class="cm">// 🔗 APPS SCRIPT HOOK: syncClientToSheets(data)</span>
+<span class="ck">const</span> <span class="cn">GAS_URL</span> = <span class="cs">'https://script.google.com/macros/s/YOUR_ID/exec'</span>;
+
+<span class="ck">async function</span> <span class="cn">syncClientToSheets</span>(client) {
+  <span class="ck">await</span> fetch(GAS_URL, {
+    method: <span class="cs">'POST'</span>,
+    body: JSON.stringify({ action: <span class="cs">'saveClient'</span>, data: client })
+  });
+}
+
+<span class="cm">// In your Apps Script (Code.gs):</span>
+<span class="ck">function</span> <span class="cn">doPost</span>(e) {
+  <span class="ck">const</span> payload = JSON.parse(e.postData.contents);
+  <span class="ck">if</span> (payload.action === <span class="cs">'saveClient'</span>) {
+    <span class="ck">const</span> sheet = SpreadsheetApp.openById(<span class="cs">'YOUR_SHEET_ID'</span>)
+                               .getSheetByName(<span class="cs">'Clients'</span>);
+    sheet.appendRow([payload.data.id, payload.data.fname,
+                     payload.data.lname, payload.data.phone,
+                     payload.data.email, <span class="ck">new</span> Date()]);
+  }
+  <span class="ck">return</span> ContentService.createTextOutput(<span class="cs">'ok'</span>);
+}</div>
+
+  <div class="tip info">
+    <div class="tip-ico">ℹ</div>
+    <div><strong>All free.</strong> Google Apps Script, Sheets, Drive and Calendar are entirely free with a standard Google/Gmail account. There are generous daily quota limits — a busy property agent won't come close to hitting them.</div>
+  </div>
+</section>
+
+<div class="ornament">· · · ✦ · · ·</div>
+
+<!-- ══ FAQ ══ -->
+<section class="help-section" id="faq">
+  <div class="sec-hdr">
+    <div class="sec-ico">💬</div>
+    <div class="sec-hdr-text">
+      <h2>Frequently Asked Questions</h2>
+      <p>Common questions and answers</p>
+    </div>
+  </div>
+  <div class="faq">
+
+    <details>
+      <summary>Will my data be lost if I close the browser?</summary>
+      <div class="faq-body">
+        <p>No — PropDesk saves all data to your browser's <strong>localStorage</strong> every time you save a record. It persists indefinitely across browser sessions, even without an internet connection. Data is only lost if you manually clear your browser's site data or use private/incognito browsing.</p>
+        <p>For true cloud backup, set up the Google Apps Script integration described in this guide.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Can I use PropDesk on multiple devices?</summary>
+      <div class="faq-body">
+        <p>Currently each device has its own local copy of the data. To sync between devices, you need the Google Apps Script integration — this lets each device push changes to a shared Google Sheet, which acts as the source of truth. The next version of PropDesk will include a built-in sync button.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I back up my data right now, without Apps Script?</summary>
+      <div class="faq-body">
+        <p>Open your browser's developer console (F12 on desktop, or use a browser that supports it on mobile) and run:</p>
+        <div class="code-block"><span class="ck">const</span> backup = {};
+<span class="cs">['clients','properties','inspections','tasks','pipeline','leases']</span>
+  .forEach(k =&gt; backup[k] = JSON.parse(localStorage.getItem(<span class="cs">'pd_'</span>+k)||<span class="cs">'[]'</span>));
+console.log(JSON.stringify(backup));</div>
+        <p>Copy the output and paste it into a text file. To restore, reverse the process with <code>localStorage.setItem()</code> calls.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Can I add more rooms to the inspection checklist?</summary>
+      <div class="faq-body">
+        <p>Yes — open <strong>propdesk.html</strong> in a text editor and find the <code>INSP_ROOMS</code> array near the top of the JavaScript section. Add a new object to the array following the same format:</p>
+        <div class="code-block">{ room: <span class="cs">'Second Bedroom'</span>, items: [<span class="cs">'Walls & Ceiling'</span>, <span class="cs">'Floors'</span>, <span class="cs">'Cupboards'</span>] }</div>
+        <p>The new room will automatically appear in every inspection form and in printed reports.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>The lease PDF doesn't match South African law exactly — is it legally binding?</summary>
+      <div class="faq-body">
+        <p>The generated lease is a solid starting template referencing the Rental Housing Act 50 of 1999 and Consumer Protection Act, but <strong>it is not legal advice</strong>. For high-value rentals or complex situations, have a qualified attorney review or draft the final document. PropDesk's lease is designed to be a working draft that covers 95% of standard residential tenancies.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Can I customise the branding (logo, agency name, colours)?</summary>
+      <div class="faq-body">
+        <p>Absolutely — it's plain HTML. The logo text "PropDesk" appears in one place in the header. Agency details in the printed documents are derived from the lease/inspection data. To change the colour scheme, edit the CSS variables in the <code>:root</code> block at the top of the <code>&lt;style&gt;</code> section. The main gold colour is <code>--gold: #c89e48</code>.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>How do I clear the demo data and start fresh?</summary>
+      <div class="faq-body">
+        <p>The quickest way: open the browser console (F12) and run:</p>
+        <div class="code-block"><span class="cs">['clients','properties','inspections','tasks','pipeline','leases']</span>
+  .forEach(k =&gt; localStorage.removeItem(<span class="cs">'pd_'</span>+k));
+localStorage.removeItem(<span class="cs">'pd_v4'</span>);
+location.reload();</div>
+        <p>The app will reload completely empty, ready for your real data.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Can I add more pipeline stages?</summary>
+      <div class="faq-body">
+        <p>Yes — find the <code>STAGES</code> array in propdesk.html and add a new stage object:</p>
+        <div class="code-block">{ id: <span class="cs">'negotiating'</span>, label: <span class="cs">'Negotiating'</span>, col: <span class="cs">'var(--purple)'</span> }</div>
+        <p>Insert it between <code>offer</code> and <code>signed</code>. The new column will appear automatically on the Pipeline board.</p>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+</main>
+</div><!-- /layout -->
+
+<footer>
+  <strong>PropDesk</strong> · Free &amp; Open Source · No login, no server, no subscription<br>
+  <span style="font-size:12px;margin-top:6px;display:block">Built with plain HTML, CSS &amp; JavaScript · Works offline · Pairs with Google Apps Script for cloud sync</span>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+// Highlight active sidebar link on scroll
+const sections = document.querySelectorAll('.help-section');
+const navLinks = document.querySelectorAll('.nav-link');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active-nav'));
+      const link = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if(link) link.style.color = 'var(--gold)';
+      else navLinks.forEach(l => l.style.color = '');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+navLinks.forEach(l => {
+  l.addEventListener('click', () => {
+    navLinks.forEach(x => x.style.color = '');
+    l.style.color = 'var(--gold)';
+  });
+});
+</script>
+</body>
+</html>
